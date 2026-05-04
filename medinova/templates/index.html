@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medinova - AI Medical Assistant</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tabler Icons (Clean outline icons) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="ti ti-stethoscope icon-brand"></i>
+                <span>Medinova AI</span>
+            </div>
+            <nav class="menu">
+                <a href="#" class="menu-item active">
+                    <i class="ti ti-message-circle"></i>
+                    <span>Chat</span>
+                </a>
+                <a href="#" class="menu-item" id="download-report-btn">
+                    <i class="ti ti-report-medical"></i>
+                    <span>Download Report</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="disclaimer-box">
+                    <i class="ti ti-info-circle"></i>
+                    <p>This AI provides general medical guidance. Consult a doctor for serious conditions.</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <button class="icon-btn mobile-menu-btn" id="mobile-menu-btn">
+                    <i class="ti ti-menu-2"></i>
+                </button>
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span>AI Doctor Online</span>
+                </div>
+                <div class="topbar-actions">
+                    <button class="icon-btn notification-btn">
+                        <i class="ti ti-bell"></i>
+                    </button>
+                    <div class="profile-avatar">
+                        <img src="https://ui-avatars.com/api/?name=User&background=2563eb&color=fff&rounded=true" alt="User Profile">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chat Area -->
+            <div class="chat-area" id="chat-area">
+                <div class="chat-header">
+                    <h1>How can I help you today?</h1>
+                    <p>Describe your symptoms or ask a medical question.</p>
+                </div>
+
+                <div class="messages-container" id="messages-container">
+                    <!-- Dynamic messages will be appended here -->
+                    <!-- Initial AI Greeting Message -->
+                    <div class="message ai-message">
+                        <div class="avatar ai-avatar">
+                            <i class="ti ti-robot"></i>
+                        </div>
+                        <div class="message-content glass-card">
+                            <p>Hello! I am Medinova, your AI Medical Assistant. How are you feeling today?</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="quick-suggestions">
+                    <button class="chip" onclick="setInputValue('I have a fever')">Fever</button>
+                    <button class="chip" onclick="setInputValue('I have a headache')">Headache</button>
+                    <button class="chip" onclick="setInputValue('Cold & Flu symptoms')">Cold & Flu</button>
+                    <button class="chip" onclick="setInputValue('I have a skin issue')">Skin Issue</button>
+                </div>
+                
+                <form class="input-form" id="chat-form">
+                    <div class="input-wrapper">
+                        <button type="button" class="icon-btn mic-btn" title="Voice Input (Demo)">
+                            <i class="ti ti-microphone"></i>
+                        </button>
+                        <input type="text" id="user-input" placeholder="Describe your symptoms..." autocomplete="off" required>
+                        <button type="submit" class="send-btn">
+                            <i class="ti ti-send"></i>
+                        </button>
+                    </div>
+                </form>
+                <div class="footer-note">
+                    Medinova AI can make mistakes. Always verify critical information.
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
